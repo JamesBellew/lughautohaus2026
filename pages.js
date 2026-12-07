@@ -24,3 +24,29 @@ if (form) {
     form.reset();
   });
 }
+
+/* ---------- Services hero: rotating service card ---------- */
+const vcard = document.querySelector(".vcard");
+if (vcard) {
+  const imgs = [...vcard.querySelectorAll(".vcard__media img")];
+  const bars = [...vcard.querySelectorAll(".vcard__bars i")];
+  const count = vcard.querySelector(".vcard__count");
+  const name = vcard.querySelector(".vcard__name");
+  const SLIDE = 4000;
+  vcard.style.setProperty("--slide", `${SLIDE}ms`);
+  let i = 0;
+  const show = (n) => {
+    i = n % imgs.length;
+    imgs.forEach((im, k) => im.classList.toggle("is-on", k === i));
+    bars.forEach((b, k) => {
+      b.classList.toggle("is-done", k < i);
+      b.classList.remove("is-on");
+      void b.offsetWidth; // restart the fill animation
+      b.classList.toggle("is-on", k === i);
+    });
+    count.textContent = `${String(i + 1).padStart(2, "0")}/${String(imgs.length).padStart(2, "0")}`;
+    name.textContent = imgs[i].dataset.name;
+  };
+  show(0);
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => show(i + 1), SLIDE);
+}

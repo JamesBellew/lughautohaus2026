@@ -23,19 +23,51 @@
       <li><a href="about.html">About</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
+    <a class="pill pill--solid nav-cta" href="contact.html">Book now</a>
   </header>
 
-  <section class="page-hero" style="--img:url(img/services.webp)">
-    <div class="after__inner">
-      <p class="kicker">Services</p>
-      <h1 class="display">What we <span class="outline">do.</span></h1>
-      <p class="lede">Every job is finished by hand. Prepped in our custom-built detail bay and wrapped in our dust-free studio.</p>
+  <section class="vhero" aria-label="Services">
+    <div class="vhero__stage">
+      <img class="vhero__bg" src="img/studio-3cars.webp" srcset="img/studio-3cars-1200.webp 1200w, img/studio-3cars.webp 2000w" sizes="(max-width: 760px) 150vw, 100vw" alt="A grey Audi RS6, black BMW M5 and blue Porsche 911 GT3 RS in the Lugh Autohaus studio">
+      <h1 class="vhero__word">Services</h1>
+      <img class="vhero__fg" src="img/studio-3cars-fg.webp" srcset="img/studio-3cars-fg-1200.webp 1200w, img/studio-3cars-fg.webp 2000w" sizes="(max-width: 760px) 150vw, 100vw" alt="">
+    </div>
+
+    <div class="vhero__content">
+      <div class="vhero__main">
+        <dl class="vhero__stats">
+          <div><dt>12<small>yr</small></dt><dd>PPF warranty</dd></div>
+          <div><dt>50<small>+</small></dt><dd>Film finishes</dd></div>
+          <div><dt>99<small>%</small></dt><dd>Defect removal</dd></div>
+        </dl>
+        <div class="vhero__cta">
+          <a class="pill pill--solid" href="contact.html">Book now</a>
+          <a class="pill pill--round" href="#services" aria-label="See all services">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+          </a>
+          <p>Protection film, paint correction, ceramic coatings and full detailing, finished by hand in our dust-free studio.</p>
+        </div>
+      </div>
+
+      <a class="vcard" href="#services" aria-label="See all services">
+        <div class="vcard__media">
+          <img class="is-on" src="img/card-ppf.webp" alt="" data-name="Paint protection film">
+          <img src="img/card-correct.webp" alt="" data-name="Paint correction">
+          <img src="img/card-ceramic.webp" alt="" data-name="Ceramic coating">
+          <img src="img/card-detail.webp" alt="" data-name="Detailing">
+        </div>
+        <div class="vcard__foot">
+          <span class="vcard__count">01/04</span>
+          <span class="vcard__name">Paint protection film</span>
+          <span class="vcard__bars"><i class="is-on"></i><i></i><i></i><i></i></span>
+        </div>
+      </a>
     </div>
   </section>
 
   <main class="page-body">
     <div class="after__inner">
-      <div class="services services--6">
+      <div class="services services--6" id="services">
         <article class="service reveal" style="--d:0ms">
           <span class="service__num">01</span>
           <h3>Paint Protection Film</h3>
@@ -87,6 +119,7 @@
 
       <footer class="footer">
         <span>© <span id="year"></span> Lugh Autohaus. All rights reserved.</span>
+        <span class="credit">Designed by <a href="https://purepixel.ie" target="_blank" rel="noopener">PurePixel</a></span>
         <a href="index.html">Watch the film again ↺</a>
       </footer>
     </div>

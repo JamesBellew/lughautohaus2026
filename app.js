@@ -28,7 +28,7 @@ const CHAPTERS = [
     kicker: "04 / Paint correction", title: ["Swirls", "be gone."],
     body: "Swirls, holograms and micro-marring, machine polished out until every reflection is razor sharp." },
   { id: "protect", label: "Protect", start: B[4], type: "stop", cta: "Protect it",
-    kicker: "05 / Paint protection film", title: ["Glass", "on."],
+    kicker: "05 / Paint protection film", title: ["Future", "proof."],
     body: "Self-healing, optically clear PPF, laid edge to edge and invisible once it's down." },
   { id: "endure",  label: "Endure",  start: B[5], type: "auto", show: B[5] + 1.2, hide: B[6] - 0.8,
     kicker: "06 / Tested", title: ["Rain", "ready."],
@@ -38,6 +38,16 @@ const CHAPTERS = [
     body: "Your car, corrected and protected, looking better than the day it left the showroom." },
   { id: "explore", label: "Explore", start: Infinity, type: "end" },
 ];
+
+/* Protection callouts shown over the rain shot (x/y are % of the video frame) */
+const CALLOUTS = [
+  { x: 48, y: 41, dir: "r", at: B[5] + 0.6, title: "Stone chips & debris" },
+  { x: 60, y: 80, dir: "r", mdir: "l", at: B[5] + 1.6, title: "Mud, dirt & road grime" },
+  { x: 60, y: 26, dir: "l", at: B[5] + 2.6, title: "Rain & water spots" },
+  { x: 75, y: 66, dir: "l", at: B[5] + 3.6, title: "UV fading & bird lime" },
+];
+const CALLOUT_END = B[6] - 0.5;
+const narrow = window.matchMedia("(max-width: 760px)"); // phones: one callout at a time
 
 const $ = (s) => document.querySelector(s);
 const video = $("#video");
@@ -50,6 +60,21 @@ const skipBtn = $("#skip");
 const skipEndBtn = $("#skipEnd");
 const explore = $("#explore");
 const replayBtn = $("#replay");
+const calloutsEl = $("#callouts");
+const calloutEls = CALLOUTS.map((c) => {
+  const el = document.createElement("div");
+  el.className = "callout";
+  el.dataset.dir = c.dir;
+  el.dataset.mdir = c.mdir || c.dir;
+  el.style.left = `${c.x}%`;
+  el.style.top = `${c.y}%`;
+  el.innerHTML = `
+    <span class="callout__dot"></span>
+    <svg class="callout__line" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,44 34,6 120,6" /></svg>
+    <span class="callout__label"><small>Protects against</small>${c.title}</span>`;
+  calloutsEl.appendChild(el);
+  return el;
+});
 
 const isTouch = window.matchMedia("(hover: none)").matches;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -250,6 +275,16 @@ function tick() {
   });
   startCaption.classList.toggle("is-visible", state === "waiting" && waitingAt === -1);
 
+  const live = state === "playing" || state === "waiting";
+  const one = narrow.matches;
+  const slot = (CALLOUT_END - CALLOUTS[0].at) / CALLOUTS.length;
+  calloutEls.forEach((el, i) => {
+    const from = one ? CALLOUTS[0].at + i * slot : CALLOUTS[i].at;
+    const to = one ? from + slot : CALLOUT_END;
+    el.classList.toggle("is-visible", live && t >= from && t <= to);
+    el.classList.toggle("callout--l", (one ? el.dataset.mdir : el.dataset.dir) === "l");
+  });
+
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
@@ -326,6 +361,7 @@ function fit() {
   video.style.left = `${(cw - w) / 2}px`;
   video.style.top = `${Math.max(0, (ch - h) * (ch > cw ? 0.3 : 1 / 2.4))}px`;
   video.classList.toggle("is-letterboxed", h < ch - 1);
+  Object.assign(calloutsEl.style, { width: video.style.width, height: video.style.height, left: video.style.left, top: video.style.top });
 }
 window.addEventListener("resize", fit);
 fit();
