@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Lugh Autohaus</title>
+  <meta name="description" content="Book a detail or ask a question.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/logo-mark.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="sitenav page-nav">
+    <a class="sitenav__brand" href="index.html" aria-label="Lugh Autohaus, watch the film">
+      <img src="img/logo-mark.png" alt="">
+      <span class="brand__name">LUGH<small>AUTOHAUS</small></span>
+    </a>
+    <ul class="sitenav__links">
+      <li><a href="index.html#explore">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" aria-current="page">Contact</a></li>
+    </ul>
+  </header>
+
+  <section class="page-hero" style="--img:url(img/contact.webp)">
+    <div class="after__inner">
+      <p class="kicker">Contact</p>
+      <h1 class="display">Book your <span class="outline">detail.</span></h1>
+      <p class="lede">Tell us about your car and what you're after. We'll come back with a time and a quote.</p>
+    </div>
+  </section>
+
+  <main class="page-body">
+    <div class="after__inner">
+      <div class="contact reveal">
+        <div class="contact__info">
+          <h2 class="display display--sm">Get in <span class="outline">touch.</span></h2>
+          <p>Prefer to talk? Call or email and we'll get back to you the same day.</p>
+          <ul class="contact__list">
+            <li><span>Phone</span><a href="tel:+353000000000">+353 00 000 0000</a></li>
+            <li><span>Email</span><a href="mailto:hello@lughautohaus.com">hello@lughautohaus.com</a></li>
+            <li><span>Studio</span>Your address here</li>
+            <li><span>Hours</span>Mon–Sat, 8am–6pm</li>
+          </ul>
+        </div>
+        <form class="form" id="bookingForm" novalidate>
+          <div class="form__row">
+            <label>Name<input name="name" type="text" autocomplete="name" required></label>
+            <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+          </div>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <div class="form__row">
+            <label>Car<input name="car" type="text" placeholder="e.g. BMW M5 Competition"></label>
+            <label>Service
+              <select name="service">
+                <option>Paint Protection Film</option>
+                <option>Paint Correction</option>
+                <option>Ceramic Coating</option>
+                <option>Window Tints</option>
+                <option>Wheels &amp; Interior Coating</option>
+                <option>Detailing</option>
+                <option>Not sure yet</option>
+              </select>
+            </label>
+          </div>
+          <label>Message<textarea name="message" rows="4" placeholder="Anything we should know?"></textarea></label>
+          <button class="btn" type="submit">Request booking</button>
+          <p class="form__status" id="formStatus" role="status"></p>
+        </form>
+      </div>
+
+      <footer class="footer">
+        <span>© <span id="year"></span> Lugh Autohaus. All rights reserved.</span>
+        <a href="index.html">Watch the film again ↺</a>
+      </footer>
+    </div>
+  </main>
+  <script src="pages.js" defer></script>
+</body>
+</html>

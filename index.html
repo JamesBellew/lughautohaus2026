@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lugh Autohaus | Detailing &amp; Paint Protection</title>
+  <meta name="description" content="Premium car detailing, paint correction and paint protection film.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/logo-mark.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="experience">
+
+  <!-- Loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <img class="loader__logo" src="img/logo-mark.png" alt="">
+    <div class="loader__label">Warming up <span id="loaderPct">0%</span></div>
+  </div>
+
+  <!-- Site nav (mobile / tablet) -->
+  <header class="sitenav sitenav--overlay">
+    <a class="sitenav__brand" href="index.html" aria-label="Lugh Autohaus home">
+      <img src="img/logo-mark.png" alt="">
+      <span class="brand__name">LUGH<small>AUTOHAUS</small></span>
+    </a>
+    <ul class="sitenav__links">
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </header>
+
+  <!-- Timeline rail (side on desktop, bottom on mobile) -->
+  <header class="nav">
+    <a class="brand" href="index.html" aria-label="Lugh Autohaus, restart">
+      <img class="brand__mark" src="img/logo-mark.png" alt="">
+      <span class="brand__name">LUGH<small>AUTOHAUS</small></span>
+    </a>
+    <nav class="timeline" aria-label="Chapters">
+      <div class="timeline__track"><div class="timeline__fill" id="timelineFill"></div></div>
+      <ol class="timeline__list" id="timelineList"></ol>
+    </nav>
+  </header>
+
+  <main class="stage" id="stage">
+    <video id="video" muted playsinline preload="auto" poster="img/poster.webp" aria-hidden="true"></video>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <!-- Chapter captions (built in JS) -->
+    <div class="captions" id="captions" aria-live="polite"></div>
+
+    <!-- End: choose where to go -->
+    <section class="explore" id="explore" aria-label="Where to next" hidden>
+      <header class="explore__head">
+        <p class="kicker">08 / Your turn</p>
+        <h2 class="display">Where <span class="outline">to next?</span></h2>
+      </header>
+      <div class="tiles">
+        <a class="tile" href="services.html" style="--img:url(img/services.webp)">
+          <span class="tile__num">01</span>
+          <span class="tile__title">Services</span>
+          <span class="tile__sub">PPF, correction, ceramic and tints</span>
+          <svg class="tile__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" /></svg>
+        </a>
+        <a class="tile" href="about.html" style="--img:url(img/about.webp)">
+          <span class="tile__num">02</span>
+          <span class="tile__title">About us</span>
+          <span class="tile__sub">The studio and the people behind it</span>
+          <svg class="tile__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" /></svg>
+        </a>
+        <a class="tile" href="contact.html" style="--img:url(img/contact.webp)">
+          <span class="tile__num">03</span>
+          <span class="tile__title">Contact</span>
+          <span class="tile__sub">Book your detail or ask a question</span>
+          <svg class="tile__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" /></svg>
+        </a>
+      </div>
+      <button class="replay" id="replay" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" /></svg>
+        Watch again
+      </button>
+    </section>
+  </main>
+
+  <!-- Skip controls -->
+  <div class="skips">
+    <button class="skip skip--section" id="skip" type="button" hidden aria-label="Skip this section">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8 6-8 6zM17 6v12" /></svg>
+      <span>Skip section</span>
+    </button>
+    <button class="skip skip--end" id="skipEnd" type="button" hidden aria-label="Skip to the end">
+      <span>Skip</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m0 0-5-5m5 5 5-5M6 20h12" /></svg>
+    </button>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
