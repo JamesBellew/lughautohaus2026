@@ -6,8 +6,8 @@
    - At the end, three tiles lead to Services / About / Contact
    ========================================================= */
 
-// Clip joins in the film (seconds). Each Flow clip is about 7.85s.
-const B = [0, 7.849, 15.656, 23.462, 31.269, 39.076, 46.963, 54.851];
+// Clip joins in the film (seconds). The opening is a 4s clip; the rest are about 7.85s each.
+const B = [0, 4.042, 11.849, 19.655, 27.462, 35.269, 43.156, 51.044];
 const STOP_EARLY = 0.03; // pause on the last frame of a clip, not the first of the next
 
 /*
@@ -15,7 +15,7 @@ const STOP_EARLY = 0.03; // pause on the last frame of a clip, not the first of 
         "stop"   film pauses at the chapter start and waits for the user
 */
 const CHAPTERS = [
-  { id: "ignite",  label: "Ignite",  start: B[0], type: "auto", show: 1.0, hide: 6.6,
+  { id: "ignite",  label: "Ignite",  start: B[0], type: "auto", show: 0.5, hide: 3.6,
     kicker: "01 / Arrival", title: ["Bring it", "dirty."],
     body: "Every detail starts in the dark. Lights up, engine on. Let's see what we're working with." },
   { id: "wash",    label: "Wash",    start: B[1], type: "stop", cta: "Wash it",
@@ -84,11 +84,11 @@ let state = "loading";   // loading | playing | waiting | ended
 let target = null;       // time to pause at, or null to play to the end
 let waitingAt = null;    // index of the chapter whose prompt is showing
 let arrivedAt = 0;       // performance.now() when the last prompt appeared
-let duration = 62.725;
+let duration = 58.918;
 
 /* ---------- Pick a video for the screen ---------- */
 const big = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2) > 1400;
-video.src = big ? "video/lugh-1080.mp4" : "video/lugh-720.mp4";
+video.src = big ? "video/lugh-1080.mp4?v=20261208" : "video/lugh-720.mp4?v=20261208"; // bump v when the film changes
 
 /* ---------- Build timeline + captions ---------- */
 document.documentElement.style.setProperty("--n", CHAPTERS.length);
@@ -150,6 +150,17 @@ function chapterAt(t) {
   let idx = 0;
   for (let i = 0; i < CHAPTERS.length; i++) if (t >= CHAPTERS[i].start - 0.1) idx = i;
   return idx;
+}
+
+// Timeline fill: the dots are evenly spaced, so fill one segment per chapter
+// (however long its clip is) instead of by raw time.
+function progressAt(t) {
+  const i = chapterAt(t);
+  const last = CHAPTERS.length - 1;
+  if (i >= last) return 1;
+  const from = CHAPTERS[i].start;
+  const to = i + 1 === last ? duration : CHAPTERS[i + 1].start;
+  return clamp((i + clamp((t - from) / (to - from), 0, 1)) / last, 0, 1);
 }
 
 function seek(t) {
@@ -246,19 +257,28 @@ function skip() {
 }
 
 /* ---------- Render loop ---------- */
-function checkStop() {
-  if (state === "playing" && target != null && video.currentTime >= target - 0.02) {
+// lead: how far ahead to look (one frame when checking per decoded frame)
+function checkStop(lead = 0) {
+  if (state === "playing" && target != null && video.currentTime + lead >= target - 0.02) {
+    const stopAt = target;
     arrive(chapterAt(target + STOP_EARLY + 0.01));
+    // If the check came late and the film ran past the stop, snap back to the stop frame
+    if (video.currentTime > stopAt + 0.01) video.currentTime = stopAt;
   }
 }
-video.addEventListener("timeupdate", checkStop); // backup when rAF is throttled
+video.addEventListener("timeupdate", () => checkStop()); // backup when rAF is throttled
+// Frame-accurate check where supported: runs once per frame the video shows
+if ("requestVideoFrameCallback" in video) {
+  const onFrame = () => { checkStop(1 / 24); video.requestVideoFrameCallback(onFrame); };
+  video.requestVideoFrameCallback(onFrame);
+}
 
 function tick() {
-  const t = video.currentTime;
   checkStop();
+  const t = video.currentTime;
 
   const active = state === "ended" ? CHAPTERS.length - 1 : chapterAt(t);
-  const p = state === "ended" ? 1 : clamp(t / duration, 0, 1);
+  const p = state === "ended" ? 1 : progressAt(t);
   timelineFill.style.setProperty("--p", p.toFixed(4));
   navItems.forEach((li, i) => {
     li.classList.toggle("is-active", i === active);

@@ -38,6 +38,7 @@ class H(SimpleHTTPRequestHandler):
         self._remaining = None
     def end_headers(self):
         if not self.headers.get("Range"): self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Cache-Control", "no-cache")  # always revalidate while developing
         super().end_headers()
 
 port, d = int(sys.argv[1]), sys.argv[2]
