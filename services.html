@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="icon" href="img/logo-mark.png">
-  <link rel="stylesheet" href="styles.css?v=20261208">
+  <link rel="stylesheet" href="styles.css?v=20261208n">
 </head>
 <body>
   <header class="sitenav page-nav">
@@ -65,52 +65,196 @@
     </div>
   </section>
 
-  <main class="page-body">
-    <div class="after__inner">
-      <div class="services services--6" id="services">
-        <article class="service reveal" style="--d:0ms">
-          <span class="service__num">01</span>
-          <h3>Paint Protection Film</h3>
-          <p>The most durable protection you can get for your paint. Transparent and coloured film from Stek, with 50+ finishes.</p>
-          <ul><li>High traffic areas · from €150</li><li>Front end · from €1,500</li><li>Extended front end · from €2,200</li><li>Full body · price on application</li></ul>
-          <span class="service__price">10–12 year warranty</span>
-        </article>
-        <article class="service reveal" style="--d:80ms">
-          <span class="service__num">02</span>
-          <h3>Paint Correction</h3>
-          <p>Polishing and sanding to safely reverse years of swirls, scratches and fading, and get your car looking factory fresh.</p>
-          <ul><li>Gloss enhancement · from €250</li><li>Single stage · from €400</li><li>Cut &amp; polish (2 step) · from €650</li><li>Multi stage &amp; spot sanding · POA</li></ul>
-          <span class="service__price">6 month sealant included</span>
-        </article>
-        <article class="service reveal" style="--d:160ms">
-          <span class="service__num">03</span>
-          <h3>Ceramic Coating</h3>
-          <p>Deep gloss and easy washing, from Feynlab and Titan Coatings. 12 hour cure time.</p>
-          <ul><li>1 year, Feynlab Original · from €200</li><li>5 year, Feynlab Ultra V3 · from €400</li><li>10 year, Titan PX10 + TX-155 · from €800</li></ul>
-          <span class="service__price">Body + windows</span>
-        </article>
-        <article class="service reveal" style="--d:0ms">
-          <span class="service__num">04</span>
-          <h3>Window Tints</h3>
-          <p>Ceramic tint from Stek with heat and UV rejection. Carbon, ceramic and graphene films, 5% to 80% VLT.</p>
-          <ul><li>Window tinting · from €350</li><li>Headlight / taillight tint · from €150</li><li>NCT passable light tints</li></ul>
-          <span class="service__price">1 day turnaround</span>
-        </article>
-        <article class="service reveal" style="--d:80ms">
-          <span class="service__num">05</span>
-          <h3>Wheels &amp; Interior</h3>
-          <p>Feynlab coatings for the parts that take the most abuse, from brake dust to UV and spills.</p>
-          <ul><li>Wheel face · from €200</li><li>Faces, barrels, callipers &amp; arches · from €600</li><li>Interior ceramic · from €180</li></ul>
-          <span class="service__price">1–2 years on wheels</span>
-        </article>
-        <article class="service reveal" style="--d:160ms">
-          <span class="service__num">06</span>
-          <h3>Detailing</h3>
-          <p>Interior and exterior packages bespoke to your car. Nothing looks right unless it's clean.</p>
-          <ul><li>Interior deep clean</li><li>Exterior deep clean</li><li>Maintenance details</li></ul>
-          <span class="service__price">2–8 hour turnaround</span>
-        </article>
+  <main class="page-body page-body--svc" id="services">
+    <section class="sw" aria-labelledby="sw-title">
+      <div class="sw__head">
+        <p class="kicker sw__kicker">Our services</p>
+        <h2 class="sw__title" id="sw-title">Six things we do <strong>properly.</strong></h2>
+        <p class="sw__sub">Swipe through. Every one is done by hand, in our own studio.</p>
       </div>
+      <div class="sw__track" tabindex="0" role="region" aria-label="Services, swipe for more">
+          <article class="swc">
+            <img src="img/sw-ppf.webp" alt="" width="720" height="900" loading="eager">
+            <span class="swc__num">01</span>
+            <span class="swc__price"><small>from</small> €150</span>
+            <div class="swc__body">
+              <h3>Paint protection film</h3>
+              <p>Self-healing Stek film, laid edge to edge and invisible once it's down.</p>
+              <ul class="swc__tags"><li>Stek</li><li>10–12yr warranty</li></ul>
+              <button class="swc__more" type="button">See prices <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></button>
+            </div>
+            <template><ul class="sheet__list"><li><span>High traffic areas</span><b>from €150</b></li><li><span>Front end</span><b>from €1,500</b></li><li><span>Extended front end</span><b>from €2,200</b></li><li><span>Full body</span><b>POA</b></li></ul><p class="sheet__note">50+ transparent &amp; coloured finishes. 10–12 year warranty.</p></template>
+          </article>
+          <article class="swc">
+            <img src="img/sw-correct.webp" alt="" width="720" height="900" loading="eager">
+            <span class="swc__num">02</span>
+            <span class="swc__price"><small>from</small> €250</span>
+            <div class="swc__body">
+              <h3>Paint correction</h3>
+              <p>Swirls and holograms machine polished out until every reflection is razor sharp.</p>
+              <ul class="swc__tags"><li>Machine polish</li><li>Sealant</li></ul>
+              <button class="swc__more" type="button">See prices <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></button>
+            </div>
+            <template><ul class="sheet__list"><li><span>Gloss enhancement</span><b>from €250</b></li><li><span>Single stage</span><b>from €400</b></li><li><span>Cut &amp; polish, 2 step</span><b>from €650</b></li><li><span>Multi stage &amp; spot sanding</span><b>POA</b></li></ul><p class="sheet__note">6 month sealant included with every correction.</p></template>
+          </article>
+          <article class="swc">
+            <img src="img/sw-ceramic.webp" alt="" width="720" height="900" loading="lazy">
+            <span class="swc__num">03</span>
+            <span class="swc__price"><small>from</small> €200</span>
+            <div class="swc__body">
+              <h3>Ceramic coating</h3>
+              <p>Deep gloss that sheds water and dirt, for up to ten years.</p>
+              <ul class="swc__tags"><li>Feynlab</li><li>Titan</li></ul>
+              <button class="swc__more" type="button">See prices <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></button>
+            </div>
+            <template><ul class="sheet__list"><li><span>1 year · Feynlab Original</span><b>from €200</b></li><li><span>5 year · Feynlab Ultra V3</span><b>from €400</b></li><li><span>10 year · Titan PX10 + TX-155</span><b>from €800</b></li></ul><p class="sheet__note">Body and windows, 12 hour cure in the studio.</p></template>
+          </article>
+          <article class="swc">
+            <img src="img/sw-detail.webp" alt="" width="720" height="900" loading="lazy">
+            <span class="swc__num">04</span>
+            <span class="swc__price">Bespoke</span>
+            <div class="swc__body">
+              <h3>Detailing</h3>
+              <p>Interior and exterior packages, built around your car and how you use it.</p>
+              <ul class="swc__tags"><li>Interior</li><li>Exterior</li></ul>
+              <button class="swc__more" type="button">See prices <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></button>
+            </div>
+            <template><ul class="sheet__list"><li><span>Exterior deep clean</span><b>Quote</b></li><li><span>Interior deep clean</span><b>Quote</b></li><li><span>Maintenance detail</span><b>Quote</b></li></ul><p class="sheet__note">2–8 hour turnaround. Priced per car.</p></template>
+          </article>
+          <article class="swc">
+            <img src="img/sw-tint.webp" alt="" width="720" height="900" loading="lazy">
+            <span class="swc__num">05</span>
+            <span class="swc__price"><small>from</small> €350</span>
+            <div class="swc__body">
+              <h3>Window tints</h3>
+              <p>Stek carbon, ceramic and graphene films, from subtle to limo.</p>
+              <ul class="swc__tags"><li>5–80% VLT</li><li>1 day</li></ul>
+              <button class="swc__more" type="button">See prices <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></button>
+            </div>
+            <template><ul class="sheet__list"><li><span>Window tinting</span><b>from €350</b></li><li><span>Headlight / taillight tint</span><b>from €150</b></li></ul><p class="sheet__note">NCT passable light tints available.</p></template>
+          </article>
+          <article class="swc">
+            <img src="img/sw-wheels.webp" alt="" width="720" height="900" loading="lazy">
+            <span class="swc__num">06</span>
+            <span class="swc__price"><small>from</small> €180</span>
+            <div class="swc__body">
+              <h3>Wheels &amp; interior</h3>
+              <p>Feynlab coatings for faces, barrels, callipers and the cabin.</p>
+              <ul class="swc__tags"><li>Wheels</li><li>Interior</li></ul>
+              <button class="swc__more" type="button">See prices <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></button>
+            </div>
+            <template><ul class="sheet__list"><li><span>Interior ceramic</span><b>from €180</b></li><li><span>Wheel face</span><b>from €200</b></li><li><span>Faces, barrels, callipers &amp; arches</span><b>from €600</b></li></ul><p class="sheet__note">1–2 years protection on wheels.</p></template>
+          </article>
+      </div>
+      <div class="sw__nav" aria-hidden="true"><span class="sw__bar"><i></i></span><span class="sw__count"><b>01</b> / 06</span></div>
+
+      <ul class="sw__chips">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 2.4 5 5.4.6-4 3.7 1.1 5.3L12 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6L12 4Z"/></svg>Stek accredited</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6.5A6 6 0 0 0 8 12a6 6 0 0 0 9 5.5M5 10.5h8M5 13.5h8"/></svg>Fixed-price quotes</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5s6 6.4 6 10.5a6 6 0 0 1-12 0c0-4.1 6-10.5 6-10.5Z"/></svg>Feynlab certified</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Dust-free studio</li>
+      </ul>
+      <div class="sw__bento">
+        <div class="bento bento--big">
+          <span class="bento__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <p class="bento__num">12<sup>yr</sup></p>
+          <p class="bento__txt">Stek warranty on every paint protection film install</p>
+        </div>
+        <div class="bento"><p class="bento__num">10<sup>yr</sup></p><p class="bento__txt">Ceramic protection, Titan PX10</p></div>
+        <div class="bento"><p class="bento__num">1<sup>day</sup></p><p class="bento__txt">Window tint turnaround</p></div>
+      </div>
+    </section>
+
+    <dialog class="sheet" aria-labelledby="sheet-title">
+      <div class="sheet__panel">
+        <span class="sheet__grab" aria-hidden="true"></span>
+        <p class="kicker sheet__kicker"></p>
+        <h3 class="sheet__title" id="sheet-title"></h3>
+        <div class="sheet__body"></div>
+        <div class="sheet__actions">
+          <a class="pill pill--solid" href="contact.html">Book this</a>
+          <button class="pill sheet__close" type="button">Close</button>
+        </div>
+      </div>
+    </dialog>
+
+    <section class="svc" aria-labelledby="svc-paint" style="--pos:50% 50%;--mpos:40% 50%">
+      <img class="svc__bg" src="img/svc-paint.webp" srcset="img/svc-paint-1200.webp 1200w, img/svc-paint.webp 1920w" sizes="100vw" alt="Water beading on a protected black BMW bonnet" loading="eager">
+      <div class="svc__inner">
+        <p class="svc__kicker"><span>01</span> / 03<em> &nbsp;·&nbsp; Protection · Correction · Ceramic</em></p>
+        <h2 class="svc__title" id="svc-paint">Paintwork</h2>
+        <p class="svc__lede">Film, correction and ceramic. Everything your paint needs to look flawless and stay that way.</p>
+        <ul class="svc__tags"><li>PPF</li><li>Correction</li><li>Ceramic</li></ul>
+        <div class="svc__specs">
+          <details class="spec">
+            <summary><span class="spec__name">Paint protection film</span><span class="spec__price"><small>from</small> €150</span><span class="spec__note">10–12 year warranty</span><span class="spec__more">Details</span></summary>
+            <ul><li>High traffic areas · from €150</li><li>Front end · from €1,500</li><li>Extended front end · from €2,200</li><li>Full body · price on application</li><li>Stek film, 50+ transparent &amp; coloured finishes</li></ul>
+          </details>
+          <details class="spec">
+            <summary><span class="spec__name">Paint correction</span><span class="spec__price"><small>from</small> €250</span><span class="spec__note">6 month sealant included</span><span class="spec__more">Details</span></summary>
+            <ul><li>Gloss enhancement · from €250</li><li>Single stage · from €400</li><li>Cut &amp; polish (2 step) · from €650</li><li>Multi stage &amp; spot sanding · POA</li></ul>
+          </details>
+          <details class="spec">
+            <summary><span class="spec__name">Ceramic coating</span><span class="spec__price"><small>from</small> €200</span><span class="spec__note">Up to 10 years protection</span><span class="spec__more">Details</span></summary>
+            <ul><li>1 year, Feynlab Original · from €200</li><li>5 year, Feynlab Ultra V3 · from €400</li><li>10 year, Titan PX10 + TX-155 · from €800</li><li>Body + windows, 12 hour cure</li></ul>
+          </details>
+        </div>
+        <p class="svc__from"><small>From</small> €150</p>
+        <a class="pill pill--ghost" href="contact.html">Book paintwork</a>
+      </div>
+    </section>
+    <section class="svc" aria-labelledby="svc-detail" style="--pos:60% 50%;--mpos:72% 50%">
+      <img class="svc__bg" src="img/svc-detail.webp" srcset="img/svc-detail-1200.webp 1200w, img/svc-detail.webp 1920w" sizes="100vw" alt="A light bar sweeping across a BMW mid-wash, half dirty and half clean" loading="lazy">
+      <div class="svc__inner">
+        <p class="svc__kicker"><span>02</span> / 03<em> &nbsp;·&nbsp; Interior · Exterior</em></p>
+        <h2 class="svc__title" id="svc-detail">Detailing</h2>
+        <p class="svc__lede">Interior and exterior packages bespoke to your car. Nothing looks right unless it's clean.</p>
+        <ul class="svc__tags"><li>Interior</li><li>Exterior</li><li>Upkeep</li></ul>
+        <div class="svc__specs">
+          <details class="spec">
+            <summary><span class="spec__name">Exterior deep clean</span><span class="spec__price">Bespoke</span><span class="spec__note">Priced per car</span><span class="spec__more">Details</span></summary>
+            <ul><li>Snow foam &amp; two-bucket contact wash</li><li>Iron &amp; tar decontamination</li><li>Wheels, arches &amp; trim</li></ul>
+          </details>
+          <details class="spec">
+            <summary><span class="spec__name">Interior deep clean</span><span class="spec__price">Bespoke</span><span class="spec__note">Priced per car</span><span class="spec__more">Details</span></summary>
+            <ul><li>Vacuum, shampoo &amp; steam</li><li>Leather cleaned &amp; conditioned</li><li>Glass, plastics &amp; trim</li></ul>
+          </details>
+          <details class="spec">
+            <summary><span class="spec__name">Maintenance details</span><span class="spec__price">Bespoke</span><span class="spec__note">2–8 hour turnaround</span><span class="spec__more">Details</span></summary>
+            <ul><li>Keeps a corrected or coated car at its best</li><li>Safe wash methods only</li><li>Ideal every 4–8 weeks</li></ul>
+          </details>
+        </div>
+        <p class="svc__from"><small>Packages</small> Bespoke</p>
+        <a class="pill pill--ghost" href="contact.html">Book a detail</a>
+      </div>
+    </section>
+    <section class="svc" aria-labelledby="svc-finish" style="--pos:60% 50%;--mpos:70% 50%">
+      <img class="svc__bg" src="img/svc-finish.webp" srcset="img/svc-finish-1200.webp 1200w, img/svc-finish.webp 1920w" sizes="100vw" alt="A black BMW in the dark studio with its headlights on" loading="lazy">
+      <div class="svc__inner">
+        <p class="svc__kicker"><span>03</span> / 03<em> &nbsp;·&nbsp; Wheels · Tints · Interior</em></p>
+        <h2 class="svc__title" id="svc-finish">Finishing</h2>
+        <p class="svc__lede">The parts that take the most abuse, protected properly, and the finishing touches that set a car apart.</p>
+        <ul class="svc__tags"><li>Tints</li><li>Wheels</li><li>Interior</li></ul>
+        <div class="svc__specs">
+          <details class="spec">
+            <summary><span class="spec__name">Window tints</span><span class="spec__price"><small>from</small> €350</span><span class="spec__note">1 day turnaround</span><span class="spec__more">Details</span></summary>
+            <ul><li>Window tinting · from €350</li><li>Headlight / taillight tint · from €150</li><li>Stek carbon, ceramic &amp; graphene, 5–80% VLT</li><li>NCT passable light tints</li></ul>
+          </details>
+          <details class="spec">
+            <summary><span class="spec__name">Wheels</span><span class="spec__price"><small>from</small> €200</span><span class="spec__note">1–2 years protection</span><span class="spec__more">Details</span></summary>
+            <ul><li>Wheel face · from €200</li><li>Faces, barrels, callipers &amp; arches · from €600</li><li>Feynlab wheel coating</li></ul>
+          </details>
+          <details class="spec">
+            <summary><span class="spec__name">Interior protection</span><span class="spec__price"><small>from</small> €180</span><span class="spec__note">Spills, stains &amp; UV</span><span class="spec__more">Details</span></summary>
+            <ul><li>Interior ceramic · from €180</li><li>Leather, fabric &amp; trim</li><li>Feynlab interior coating</li></ul>
+          </details>
+        </div>
+        <p class="svc__from"><small>From</small> €180</p>
+        <a class="pill pill--ghost" href="contact.html">Book now</a>
+      </div>
+    </section>
+
+    <div class="after__inner">
       <p class="partners reveal">Accredited partners: Stek · Feynlab · Titan Coatings · Koch Chemie · CarPro</p>
       <div class="page-cta reveal">
         <h2 class="display display--sm">Ready to <span class="outline">book?</span></h2>
@@ -124,6 +268,6 @@
       </footer>
     </div>
   </main>
-  <script src="pages.js?v=20261208" defer></script>
+  <script src="pages.js?v=20261208n" defer></script>
 </body>
 </html>

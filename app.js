@@ -8,7 +8,15 @@
 
 // Clip joins in the film (seconds). The opening is a 4s clip; the rest are about 7.85s each.
 const B = [0, 4.042, 11.849, 19.655, 27.462, 35.269, 43.156, 51.044];
-const STOP_EARLY = 0.03; // pause on the last frame of a clip, not the first of the next
+const STOP_EARLY = 0.03;
+const EXPLORE_AT = 54.35;   // the end screen comes in as the studio hex lights start switching off // pause on the last frame of a clip, not the first of the next
+
+// Parts of the film played faster than recorded (the stops and timeline are unaffected)
+const SPEEDS = [
+  { from: B[2], to: B[3], rate: 1.8 },   // Look closer: the push-in to the bonnet
+  { from: B[3], to: B[4], rate: 1.8 },   // Polish it out: the machine polish
+];
+const rateAt = (t) => (SPEEDS.find((s) => t >= s.from && t < s.to) || { rate: 1 }).rate;
 
 /*
   type: "auto"   plays straight through, caption shows during [show, hide]
@@ -39,14 +47,24 @@ const CHAPTERS = [
   { id: "explore", label: "Explore", start: Infinity, type: "end" },
 ];
 
-/* Protection callouts shown over the rain shot (x/y are % of the video frame) */
-const CALLOUTS = [
-  { x: 48, y: 41, dir: "r", at: B[5] + 0.6, title: "Stone chips & debris" },
-  { x: 60, y: 80, dir: "r", mdir: "l", at: B[5] + 1.6, title: "Mud, dirt & road grime" },
-  { x: 60, y: 26, dir: "l", at: B[5] + 2.6, title: "Rain & water spots" },
-  { x: 75, y: 66, dir: "l", at: B[5] + 3.6, title: "UV fading & bird lime" },
+/* Callouts pointing at the car (x/y are % of the video frame).
+   Each set shows while its part of the film plays; on phones one at a time.
+   dir: which side the label sits ("r" or "l"); mdir: the side on phones, if different. */
+const CALLOUT_SETS = [
+  { // The wash: each step points at a panel just after the light bar has cleaned it
+    kicker: "Step", end: B[2] - 0.4, items: [
+      { x: 28, y: 52, dir: "r", at: B[1] + 1.9, label: "01", title: "pH-neutral snow foam" },
+      { x: 47, y: 50, dir: "r", at: B[1] + 3.6, label: "02", title: "Two-bucket contact wash" },
+    ] },
+  { // The rain test
+    kicker: "Protects against", end: B[6] - 0.5, items: [
+      { x: 48, y: 41, dir: "r", at: B[5] + 0.6, title: "Stone chips & debris" },
+      { x: 60, y: 80, dir: "r", mdir: "l", at: B[5] + 1.6, title: "Mud, dirt & road grime" },
+      { x: 60, y: 26, dir: "l", at: B[5] + 2.6, title: "Rain & water spots" },
+      { x: 75, y: 66, dir: "l", at: B[5] + 3.6, title: "UV fading & bird lime" },
+    ] },
 ];
-const CALLOUT_END = B[6] - 0.5;
+const CALLOUTS = CALLOUT_SETS.flatMap((set) => set.items.map((c, k) => ({ ...c, set, k })));
 const narrow = window.matchMedia("(max-width: 760px)"); // phones: one callout at a time
 
 const $ = (s) => document.querySelector(s);
@@ -71,7 +89,7 @@ const calloutEls = CALLOUTS.map((c) => {
   el.innerHTML = `
     <span class="callout__dot"></span>
     <svg class="callout__line" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,44 34,6 120,6" /></svg>
-    <span class="callout__label"><small>Protects against</small>${c.title}</span>`;
+    <span class="callout__label"><small>${c.set.kicker}${c.label ? ` ${c.label}` : ""}</small>${c.title}</span>`;
   calloutsEl.appendChild(el);
   return el;
 });
@@ -219,8 +237,10 @@ function showStart() {
 }
 
 let exploreTimer;
-function showExplore() {
+function showExplore(early = false) {
   clearTimeout(exploreTimer);
+  if (explore.classList.contains("is-in") && !explore.hidden) return;   // already in (came in early)
+  explore.classList.toggle("is-early", early);
   explore.hidden = false;
   requestAnimationFrame(() => requestAnimationFrame(() => explore.classList.add("is-in")));
 }
@@ -258,6 +278,11 @@ function skip() {
 
 /* ---------- Render loop ---------- */
 // lead: how far ahead to look (one frame when checking per decoded frame)
+function applySpeed() {
+  const r = rateAt(video.currentTime);
+  if (video.playbackRate !== r) video.playbackRate = r;
+}
+
 function checkStop(lead = 0) {
   if (state === "playing" && target != null && video.currentTime + lead >= target - 0.02) {
     const stopAt = target;
@@ -266,16 +291,21 @@ function checkStop(lead = 0) {
     if (video.currentTime > stopAt + 0.01) video.currentTime = stopAt;
   }
 }
-video.addEventListener("timeupdate", () => checkStop()); // backup when rAF is throttled
+video.addEventListener("timeupdate", () => { applySpeed(); checkStop(); }); // backup when rAF is throttled
 // Frame-accurate check where supported: runs once per frame the video shows
 if ("requestVideoFrameCallback" in video) {
-  const onFrame = () => { checkStop(1 / 24); video.requestVideoFrameCallback(onFrame); };
+  const onFrame = () => { applySpeed(); checkStop(video.playbackRate / 24); video.requestVideoFrameCallback(onFrame); };
   video.requestVideoFrameCallback(onFrame);
 }
 
 function tick() {
+  applySpeed();
   checkStop();
   const t = video.currentTime;
+  if (state === "playing" && t >= EXPLORE_AT && !explore.classList.contains("is-in")) {
+    showExplore(true);
+    skipEndBtn.hidden = true;
+  }
 
   const active = state === "ended" ? CHAPTERS.length - 1 : chapterAt(t);
   const p = state === "ended" ? 1 : progressAt(t);
@@ -297,10 +327,11 @@ function tick() {
 
   const live = state === "playing" || state === "waiting";
   const one = narrow.matches;
-  const slot = (CALLOUT_END - CALLOUTS[0].at) / CALLOUTS.length;
   calloutEls.forEach((el, i) => {
-    const from = one ? CALLOUTS[0].at + i * slot : CALLOUTS[i].at;
-    const to = one ? from + slot : CALLOUT_END;
+    const c = CALLOUTS[i], set = c.set;
+    const slot = (set.end - set.items[0].at) / set.items.length;
+    const from = one ? set.items[0].at + c.k * slot : c.at;
+    const to = one ? from + slot : set.end;
     el.classList.toggle("is-visible", live && t >= from && t <= to);
     el.classList.toggle("callout--l", (one ? el.dataset.mdir : el.dataset.dir) === "l");
   });
