@@ -1,11 +1,68 @@
 // Inner pages: reveal on scroll, footer year, booking form (front end only)
 document.getElementById("year").textContent = new Date().getFullYear();
 
+/* ---------- Motion ---------- */
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+const desktop = window.matchMedia("(min-width: 761px)");
+
+// Wrap each line of a heading (split at <br> and at block-level parts) so it can rise into view
+document.querySelectorAll(".reveal h2, .svc__title").forEach((h) => {
+  const lines = [[]];
+  [...h.childNodes].forEach((n) => {
+    if (n.nodeName === "BR") { lines.push([]); return; }
+    const block = n.nodeType === 1 && getComputedStyle(n).display === "block";
+    if (block) lines.push([n], []); else lines[lines.length - 1].push(n);
+  });
+  h.replaceChildren(...lines.filter((l) => l.some((n) => n.textContent.trim())).flatMap((l, i) => {
+    const ln = document.createElement("span"), inner = document.createElement("span");
+    ln.className = "ln"; inner.className = "ln__in"; inner.style.setProperty("--l", i);
+    inner.append(...l); ln.append(inner);
+    return i ? [" ", ln] : [ln];
+  }));
+  h.classList.add("has-lines");
+});
+// Copy blocks: their parts arrive one after the other
+document.querySelectorAll(".hsvc__copy, .work__head, .hcontact__copy").forEach((el) => el.classList.add("stagger"));
+document.querySelectorAll(".stagger, .svc__inner").forEach((el) => [...el.children].forEach((c, i) => c.style.setProperty("--i", i)));
+
 const io = new IntersectionObserver((entries) => {
-  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
-}, { threshold: 0.15 });
-document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-document.querySelectorAll(".svc").forEach((el) => io.observe(el));
+  entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    io.unobserve(el);
+    el.classList.add("is-in");
+    // once settled, drop the entrance timings so hovers respond at once
+    setTimeout(() => { el.classList.remove("stagger"); el.classList.add("is-done"); }, 2200);
+  });
+}, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
+document.querySelectorAll(".reveal, .svc, .work__rows").forEach((el) => io.observe(el));
+
+// Scroll-linked: nav slides away going down and returns going up; backgrounds drift
+{
+  const bar = document.querySelector(".page-nav");
+  const drifters = [...document.querySelectorAll(".svc__bg, .hsvc__bg")].map((el) => ({ el, box: el.parentElement }));
+  let last = Math.max(0, window.scrollY), queued = false;
+  const frame = () => {
+    queued = false;
+    const y = Math.max(0, window.scrollY), vh = window.innerHeight;
+    if (bar) {
+      if (y < 140) { bar.classList.remove("is-away"); last = y; }
+      else if (Math.abs(y - last) > 8) { bar.classList.toggle("is-away", y > last); last = y; }   // ignore tiny jitters
+    }
+    if (!calm.matches && desktop.matches) {
+      drifters.forEach(({ el, box }) => {
+        const r = box.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        const d = ((r.top + r.height / 2) - vh / 2) / ((vh + r.height) / 2);   // 1 entering, 0 centred, -1 leaving
+        el.style.setProperty("--drift", (-d).toFixed(4));
+      });
+    }
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  frame();
+}
 
 const form = document.getElementById("bookingForm");
 if (form) {
@@ -98,4 +155,88 @@ if (swTrack) {
     sheet.addEventListener("click", (e) => { if (e.target === sheet || e.target.closest(".sheet__close")) close(); });
     sheet.addEventListener("cancel", (e) => { e.preventDefault(); close(); });
   }
+}
+
+/* ---------- Phone menu: hamburger that opens a full-screen nav ---------- */
+const pageNav = document.querySelector(".page-nav");
+if (pageNav) {
+  const ICON = {
+    instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>',
+    tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5v11.2a3.8 3.8 0 1 1-3.8-3.8"/><path d="M14 3.5c.4 2.6 2.3 4.5 5 4.8"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.4-.1c-2.4 0-4 1.4-4 4.1v2.1H8.6v3h2.6V21"/></svg>',
+  };
+  const SOCIAL = [["instagram", "Instagram", "#"], ["tiktok", "TikTok", "#"], ["facebook", "Facebook", "#"]];   // TODO: real profile links
+
+  const burger = document.createElement("button");
+  burger.className = "burger";
+  burger.type = "button";
+  burger.setAttribute("aria-label", "Open menu");
+  burger.setAttribute("aria-expanded", "false");
+  burger.setAttribute("aria-controls", "mnav");
+  burger.innerHTML = "<span></span><span></span><span></span>";
+  pageNav.appendChild(burger);
+
+  const links = [...pageNav.querySelectorAll(".sitenav__links > li > a")];
+  const menu = document.createElement("div");
+  menu.className = "mnav";
+  menu.id = "mnav";
+  menu.setAttribute("role", "dialog");
+  menu.setAttribute("aria-modal", "true");
+  menu.setAttribute("aria-label", "Menu");
+  menu.tabIndex = -1;
+  menu.innerHTML = `
+    <nav class="mnav__links" aria-label="Main">
+      ${links.map((a, i) => `<a href="${a.getAttribute("href")}" style="--i:${i}"${a.hasAttribute("aria-current") ? ' aria-current="page"' : ""}><small>0${i + 1}</small>${a.textContent}</a>`).join("")}
+    </nav>
+    <div class="mnav__foot" style="--i:${links.length}">
+      <a class="pill pill--solid mnav__tour" href="tour.html">Take the tour <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m0 0-5.5-5.5M19 12l-5.5 5.5"/></svg></a>
+      <div class="mnav__socials">
+        ${SOCIAL.map(([k, label, href]) => `<a href="${href}" aria-label="${label}">${ICON[k]}</a>`).join("")}
+      </div>
+    </div>`;
+  document.body.appendChild(menu);
+
+  const setOpen = (open) => {
+    document.body.classList.toggle("menu-open", open);
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    if (open) menu.focus({ preventScroll: true });
+  };
+  burger.addEventListener("click", () => setOpen(!document.body.classList.contains("menu-open")));
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && document.body.classList.contains("menu-open")) { setOpen(false); burger.focus(); }
+  });
+  window.matchMedia("(min-width: 761px)").addEventListener("change", (m) => { if (m.matches) setOpen(false); });
+}
+
+/* ---------- Desktop: dropdown under Services ---------- */
+const svcLink = pageNav && pageNav.querySelector('.sitenav__links > li > a[href="services.html"]');
+if (svcLink) {
+  const SUB = [["Overview", "services.html"], ["Paintwork", "services.html#paintwork"], ["Detailing", "services.html#detailing"], ["Finishing", "services.html#finishing"]];
+  const li = svcLink.parentElement;
+  li.classList.add("has-sub");
+  li.insertAdjacentHTML("beforeend", `
+    <button class="sub__btn" type="button" aria-expanded="false" aria-controls="subServices" aria-label="Show services"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button>
+    <ul class="sub" id="subServices">${SUB.map(([t, h], i) => `<li style="--i:${i}"><a href="${h}">${t}</a></li>`).join("")}</ul>`);
+  const btn = li.querySelector(".sub__btn");
+  let timer = 0;
+  const open = (on) => {
+    clearTimeout(timer);
+    pageNav.classList.toggle("sub-open", on);
+    btn.setAttribute("aria-expanded", String(on));
+  };
+  const isOpen = () => pageNav.classList.contains("sub-open");
+  li.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") open(true); });
+  li.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { clearTimeout(timer); timer = setTimeout(() => open(false), 180); } });
+  btn.addEventListener("click", (e) => { if (e.detail && matchMedia("(hover: hover)").matches) { open(true); return; } open(!isOpen()); });
+  li.addEventListener("focusout", (e) => { if (!li.contains(e.relatedTarget) && !li.matches(":hover")) open(false); });
+  li.querySelector(".sub").addEventListener("click", (e) => { if (e.target.closest("a")) open(false); });
+  document.addEventListener("pointerdown", (e) => { if (isOpen() && !li.contains(e.target)) open(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !isOpen()) return;
+    if (li.contains(document.activeElement)) btn.focus();
+    open(false);
+  });
+  window.addEventListener("scroll", () => { if (isOpen() && pageNav.classList.contains("is-away")) open(false); }, { passive: true });
 }
