@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" href="img/logo-mark.png">
-  <link rel="stylesheet" href="styles.css?v=20261231g">
+  <link rel="stylesheet" href="styles.css?v=20270102d">
 </head>
 <body>
   <header class="sitenav page-nav">
@@ -19,7 +19,7 @@
     </a>
     <ul class="sitenav__links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="services.html">Services</a></li>
+      <li><a href="index.html#services">Services</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="contact.html" aria-current="page">Contact</a></li>
     </ul>
@@ -41,9 +41,9 @@
           <h2 class="display display--sm">Get in <span class="outline">touch.</span></h2>
           <p>Prefer to talk? Call or email and we'll get back to you the same day.</p>
           <ul class="contact__list">
-            <li><span>Phone</span><a href="tel:+353000000000">+353 00 000 0000</a></li>
-            <li><span>Email</span><a href="mailto:hello@lughautohaus.com">hello@lughautohaus.com</a></li>
-            <li><span>Studio</span>Your address here</li>
+            <li><span>Phone</span><a href="tel:+353851672194">+353 85 167 2194</a></li>
+            <li><span>Email</span><a href="mailto:contact@lughautohaus.com">contact@lughautohaus.com</a></li>
+            <li><span>Studio</span><a href="https://www.google.com/maps/search/?api=1&amp;query=XHX7%2B28G%20Dundalk%2C%20County%20Louth" target="_blank" rel="noopener">XHX7+28G Dundalk, County Louth</a></li>
             <li><span>Hours</span>Mon–Sat, 8am–6pm</li>
           </ul>
         </div>
@@ -57,13 +57,22 @@
             <label>Car<input name="car" type="text" placeholder="e.g. BMW M5 Competition"></label>
             <label>Service
               <select name="service">
-                <option>Paint Protection Film</option>
-                <option>Paint Correction</option>
-                <option>Ceramic Coating</option>
-                <option>Window Tints</option>
-                <option>Wheels &amp; Interior Coating</option>
-                <option>Detailing</option>
                 <option>Not sure yet</option>
+                <optgroup label="Packages">
+                  <option>The Deep Clean</option>
+                  <option>The Executive Detail</option>
+                  <option>Refine and Protect</option>
+                  <option>Signature Protection</option>
+                  <option>New Vehicle Protection</option>
+                </optgroup>
+                <optgroup label="Single services">
+                  <option>Paint Protection Film</option>
+                  <option>Paint Correction</option>
+                  <option>Ceramic Coating</option>
+                  <option>Window Tints</option>
+                  <option>Wheels &amp; Interior Coating</option>
+                  <option>Detailing</option>
+                </optgroup>
               </select>
             </label>
           </div>
@@ -73,13 +82,25 @@
         </form>
       </div>
 
-      <footer class="footer">
-        <span>© <span id="year"></span> Lugh Autohaus. All rights reserved.</span>
-        <span class="credit">Designed by <a href="https://purepixel.ie" target="_blank" rel="noopener">PurePixel</a></span>
-        <a href="tour.html">Take the tour again ↺</a>
-      </footer>
     </div>
   </main>
-  <script src="pages.js?v=20261231g" defer></script>
+
+  <footer class="sfoot">
+    <div class="sfoot__row">
+      <p class="sfoot__legal">
+        © <span id="year"></span> Lugh Autohaus · Dundalk, County Louth, Ireland<br>
+        Designed by <a href="https://purepixel.ie" target="_blank" rel="noopener">PurePixel</a>
+      </p>
+      <nav class="sfoot__links" aria-label="Footer">
+        <a href="index.html#services">Services</a>
+        <a href="packages.html">Packages</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+        <a href="tour.html">Tour</a>
+      </nav>
+    </div>
+    <img class="sfoot__mark" src="img/wordmark-outline.svg" width="4960" height="728" alt="" loading="lazy">
+  </footer>
+  <script src="pages.js?v=20270102d" defer></script>
 </body>
 </html>

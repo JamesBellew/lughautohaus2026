@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" href="img/logo-mark.png">
-  <link rel="stylesheet" href="styles.css?v=20261231g">
+  <link rel="stylesheet" href="styles.css?v=20270102d">
 </head>
 <body>
   <header class="sitenav page-nav">
@@ -19,7 +19,7 @@
     </a>
     <ul class="sitenav__links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="services.html">Services</a></li>
+      <li><a href="index.html#services">Services</a></li>
       <li><a href="about.html" aria-current="page">About</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
@@ -57,13 +57,25 @@
         <a class="btn btn--link" href="contact.html">Get a quote</a>
       </div>
 
-      <footer class="footer">
-        <span>© <span id="year"></span> Lugh Autohaus. All rights reserved.</span>
-        <span class="credit">Designed by <a href="https://purepixel.ie" target="_blank" rel="noopener">PurePixel</a></span>
-        <a href="tour.html">Take the tour again ↺</a>
-      </footer>
     </div>
   </main>
-  <script src="pages.js?v=20261231g" defer></script>
+
+  <footer class="sfoot">
+    <div class="sfoot__row">
+      <p class="sfoot__legal">
+        © <span id="year"></span> Lugh Autohaus · Dundalk, County Louth, Ireland<br>
+        Designed by <a href="https://purepixel.ie" target="_blank" rel="noopener">PurePixel</a>
+      </p>
+      <nav class="sfoot__links" aria-label="Footer">
+        <a href="index.html#services">Services</a>
+        <a href="packages.html">Packages</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="tour.html">Tour</a>
+      </nav>
+    </div>
+    <img class="sfoot__mark" src="img/wordmark-outline.svg" width="4960" height="728" alt="" loading="lazy">
+  </footer>
+  <script src="pages.js?v=20270102d" defer></script>
 </body>
 </html>

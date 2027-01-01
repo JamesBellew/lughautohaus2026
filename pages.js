@@ -35,7 +35,7 @@ const io = new IntersectionObserver((entries) => {
     setTimeout(() => { el.classList.remove("stagger"); el.classList.add("is-done"); }, 2200);
   });
 }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
-document.querySelectorAll(".reveal, .svc, .work__rows").forEach((el) => io.observe(el));
+document.querySelectorAll(".reveal, .svc, .work__grid").forEach((el) => io.observe(el));
 
 // Scroll-linked: nav slides away going down and returns going up; backgrounds drift
 {
@@ -66,6 +66,10 @@ document.querySelectorAll(".reveal, .svc, .work__rows").forEach((el) => io.obser
 
 const form = document.getElementById("bookingForm");
 if (form) {
+  // Arriving from a package: have it picked already
+  const pick = new URLSearchParams(location.search).get("package");
+  const opt = pick && [...form.elements.service.options].find((o) => o.text === pick);
+  if (opt) opt.selected = true;
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const status = document.getElementById("formStatus");
@@ -131,6 +135,15 @@ if (swTrack) {
       setActive(best);
     });
   }, { passive: true });
+  // Links such as packages.html#protection: the big panels are hidden on phones, so go to the matching card
+  const toCard = () => {
+    const card = !desktop.matches && location.hash && cards.find((c) => c.dataset.group === location.hash.slice(1));
+    if (!card) return;
+    document.querySelector(".sw").scrollIntoView({ block: "start", behavior: "instant" });
+    swTrack.scrollTo({ left: card.offsetLeft - cards[0].offsetLeft, behavior: "instant" });
+  };
+  window.addEventListener("hashchange", toCard);
+  requestAnimationFrame(toCard);
   // tapping a peeking card brings it into view
   cards.forEach((c, k) => c.addEventListener("click", (e) => {
     if (c.classList.contains("is-active") || e.target.closest(".swc__more")) return;
@@ -147,10 +160,13 @@ if (swTrack) {
       const btn = e.target.closest(".swc__more");
       if (!btn) return;
       const card = btn.closest(".swc");
-      sheet.querySelector(".sheet__kicker").textContent = `${card.querySelector(".swc__num").textContent} / Prices`;
+      sheet.querySelector(".sheet__kicker").textContent = `${card.querySelector(".swc__num").textContent}${card.dataset.group === "addons" ? "" : " / Package"}`;
       sheet.querySelector(".sheet__title").textContent = card.querySelector("h3").textContent;
       sheet.querySelector(".sheet__body").replaceChildren(card.querySelector("template").content.cloneNode(true));
+      const book = sheet.querySelector(".sheet__actions .pill--solid");
+      book.href = card.dataset.group === "addons" ? "contact.html" : `contact.html?package=${encodeURIComponent(card.querySelector("h3").textContent)}`;
       sheet.showModal();
+      sheet.querySelector(".sheet__panel").scrollTop = 0;
     });
     sheet.addEventListener("click", (e) => { if (e.target === sheet || e.target.closest(".sheet__close")) close(); });
     sheet.addEventListener("cancel", (e) => { e.preventDefault(); close(); });
@@ -165,7 +181,7 @@ if (pageNav) {
     tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5v11.2a3.8 3.8 0 1 1-3.8-3.8"/><path d="M14 3.5c.4 2.6 2.3 4.5 5 4.8"/></svg>',
     facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.4-.1c-2.4 0-4 1.4-4 4.1v2.1H8.6v3h2.6V21"/></svg>',
   };
-  const SOCIAL = [["instagram", "Instagram", "#"], ["tiktok", "TikTok", "#"], ["facebook", "Facebook", "#"]];   // TODO: real profile links
+  const SOCIAL = [["instagram", "Instagram", "https://www.instagram.com/lugh_autohaus/"], ["tiktok", "TikTok", "#"], ["facebook", "Facebook", "#"]];   // TODO: real TikTok and Facebook links
 
   const burger = document.createElement("button");
   burger.className = "burger";
@@ -191,7 +207,7 @@ if (pageNav) {
     <div class="mnav__foot" style="--i:${links.length}">
       <a class="pill pill--solid mnav__tour" href="tour.html">Take the tour <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m0 0-5.5-5.5M19 12l-5.5 5.5"/></svg></a>
       <div class="mnav__socials">
-        ${SOCIAL.map(([k, label, href]) => `<a href="${href}" aria-label="${label}">${ICON[k]}</a>`).join("")}
+        ${SOCIAL.map(([k, label, href]) => `<a href="${href}"${href === "#" ? "" : ' target="_blank" rel="noopener"'} aria-label="${label}">${ICON[k]}</a>`).join("")}
       </div>
     </div>`;
   document.body.appendChild(menu);
@@ -211,9 +227,10 @@ if (pageNav) {
 }
 
 /* ---------- Desktop: dropdown under Services ---------- */
-const svcLink = pageNav && pageNav.querySelector('.sitenav__links > li > a[href="services.html"]');
+const svcLink = pageNav && pageNav.querySelector('.sitenav__links > li > a[href$="#services"]');
 if (svcLink) {
-  const SUB = [["Overview", "services.html"], ["Paintwork", "services.html#paintwork"], ["Detailing", "services.html#detailing"], ["Finishing", "services.html#finishing"]];
+  /* same three groups, same links, as the cards on the home page */
+  const SUB = [["Detailing", "packages.html#detailing"], ["Correction &amp; Protection", "packages.html#protection"], ["Packages", "packages.html"]];
   const li = svcLink.parentElement;
   li.classList.add("has-sub");
   li.insertAdjacentHTML("beforeend", `

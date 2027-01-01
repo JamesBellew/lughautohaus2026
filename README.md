@@ -9,7 +9,7 @@ Plain HTML, CSS and JavaScript. There is no build step.
 ## Files
 
 - `index.html`, `app.js`: the film experience
-- `services.html`, `about.html`, `contact.html`, `pages.js`: inner pages
+- `packages.html`, `about.html`, `contact.html`, `pages.js`: inner pages
 - `styles.css`: all styles
 - `video/lugh-1080.mp4` (desktop) and `video/lugh-720.mp4` (mobile): the film
 - `img/`: logo, poster and page images
@@ -30,3 +30,7 @@ Any static host works (Vercel, Netlify, Cloudflare Pages, GitHub Pages). On Verc
 
 - Real phone number, email, address and opening hours on `contact.html`
 - Connect the booking form to a backend or form service (see `pages.js`)
+
+## Image credits
+
+- `img/ph-audi-studio*.webp`: edited from [Audi RS7 C8](https://commons.wikimedia.org/wiki/File:Audi_RS7_C8_IMG_2068.jpg) by Alexander Migl, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The edited image is shared under the same licence.
